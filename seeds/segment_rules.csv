@@ -1,0 +1,8 @@
+segment_id,segment_name,segment_description,priority,income_condition,savings_condition,debt_condition,payment_condition
+1,Financially Secure,High income and savings with low debt burden,1,high,high,low,excellent
+2,Wealth Builders,Growing assets with disciplined saving,2,medium_high,high,low,good
+3,Stable Managers,Balanced finances with responsible debt,3,medium,medium,medium,good
+4,Credit Builders,Establishing credit history thin file,4,any,any,any,limited_history
+5,Debt Managers,Actively managing significant debt,5,any,low,high,good
+6,Stressed Spenders,Spending exceeds income with low savings,6,any,low,any,fair
+7,At Risk,Multiple financial distress signals,7,any,very_low,high,poor

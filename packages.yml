@@ -1,0 +1,32 @@
+# packages.yml
+# ================================================================================
+# dbt Package Dependencies
+# ================================================================================
+
+packages:
+  # dbt_utils: Essential utility macros
+  # Includes: date_spine, pivot, unpivot, generate_series, etc.
+  - package: dbt-labs/dbt_utils
+    version: [">=1.0.0", "<2.0.0"]
+
+  # dbt_expectations: Great Expectations-style data quality tests
+  # Includes: expect_column_values_to_be_between, expect_table_row_count_to_be_between, etc.
+  - package: calogica/dbt_expectations
+    version: [">=0.10.0", "<0.11.0"]
+
+  # dbt_date: Date/time utility functions
+  # Includes: get_date_dimension, fiscal periods, etc.
+  - package: calogica/dbt_date
+    version: [">=0.10.0", "<0.11.0"]
+
+  # codegen: Generate source/model YAML and SQL
+  # Helpful for bootstrapping and documentation
+  - package: dbt-labs/codegen
+    version: [">=0.12.0", "<0.13.0"]
+
+  # audit_helper: Compare model versions, test refactoring
+  - package: dbt-labs/audit_helper
+    version: [">=0.9.0", "<0.10.0"]
+
+# To install packages, run:
+# dbt deps

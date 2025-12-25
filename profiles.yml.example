@@ -1,0 +1,76 @@
+# profiles.yml.example
+# ================================================================================
+# dbt Profile Configuration
+# 
+# Copy this file to ~/.dbt/profiles.yml and update with your credentials.
+# DO NOT commit actual credentials to version control!
+# ================================================================================
+
+finhealth_warehouse:
+  target: dev
+  outputs:
+    
+    # ============================================
+    # DEVELOPMENT: DuckDB (Local, Zero Setup)
+    # ============================================
+    dev:
+      type: duckdb
+      path: 'finhealth_warehouse.duckdb'
+      threads: 4
+    
+    # ============================================
+    # DEVELOPMENT: PostgreSQL
+    # ============================================
+    dev_postgres:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: finhealth_dev
+      schema: dbt_dev
+      threads: 4
+      keepalives_idle: 0
+    
+    # ============================================
+    # STAGING: Snowflake
+    # ============================================
+    staging:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: transformer
+      database: finhealth_staging
+      warehouse: transforming_wh
+      schema: dbt_staging
+      threads: 8
+      client_session_keep_alive: False
+    
+    # ============================================
+    # PRODUCTION: Snowflake
+    # ============================================
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: transformer
+      database: finhealth_prod
+      warehouse: transforming_wh
+      schema: dbt_prod
+      threads: 16
+      client_session_keep_alive: False
+    
+    # ============================================
+    # ALTERNATIVE: BigQuery
+    # ============================================
+    bigquery:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: finhealth_warehouse
+      threads: 8
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      timeout_seconds: 300
+      location: US

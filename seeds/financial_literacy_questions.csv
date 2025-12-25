@@ -1,0 +1,8 @@
+question_id,question_code,question_topic,question_text,correct_answer,difficulty_pct,debt_impact_weight
+1,M6,Compound Interest,Suppose you had $100 in a savings account earning 2% per year. After 5 years how much would you have?,More than $102,0.35,0.20
+2,M7,Inflation,If interest rate is 1% and inflation is 2% after 1 year can you buy more less or same?,Less than today,0.58,0.10
+3,M8,Bond Prices,If interest rates rise what happens to bond prices?,They fall,0.28,0.15
+4,M9,Mortgage Terms,A 15-year mortgage typically requires higher monthly payments but less total interest than a 30-year mortgage,True,0.75,0.10
+5,M10,Risk Diversification,Buying a single company stock provides a safer return than a stock mutual fund,False,0.52,0.15
+6,M31,Investment Knowledge,A stock mutual fund combines money from many investors to buy a variety of stocks,True,0.48,0.10
+7,M4,Numeracy,In a sale a $300 sofa is half off. How much would it cost?,150,0.83,0.05

@@ -1,0 +1,8 @@
+product_id,product_name,product_type,monthly_fee,credit_limit
+PROD_001,Basic Checking,Checking,0,0
+PROD_002,Premium Checking,Checking,12,0
+PROD_003,Savings Account,Savings,0,0
+PROD_004,High-Yield Savings,Savings,0,0
+PROD_005,Standard Credit Card,Credit,0,5000
+PROD_006,Rewards Credit Card,Credit,0,10000
+PROD_007,Premium Credit Card,Credit,95,25000

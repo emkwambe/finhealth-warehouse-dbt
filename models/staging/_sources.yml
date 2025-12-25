@@ -1,0 +1,13 @@
+﻿version: 2
+
+sources:
+  - name: raw
+    description: Raw seed data
+    schema: main_seeds
+    tables:
+      - name: raw_customers
+      - name: raw_products
+      - name: raw_transactions
+      - name: raw_financial_surveys
+      - name: raw_account_balances
+      - name: raw_payment_history

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Customer dimension with financial health metrics
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - unique
+          - not_null
+      - name: financial_health_score
+        description: Composite financial health score (0-100)
+
+  - name: mart_risk_analysis
+    description: Customer risk scoring and classification
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: risk_tier
+        description: Risk tier (1=Low to 5=Critical)
+
+  - name: mart_customer_segments
+    description: Behavioral customer segmentation
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null

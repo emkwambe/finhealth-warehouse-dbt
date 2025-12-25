@@ -1,0 +1,6 @@
+tier_id,tier_name,tier_description,min_score,max_score,default_rate_expected,action_required
+1,Low Risk,Excellent financial health with consistent positive behaviors,80,100,0.005,None
+2,Standard,Good standing with minor concerns,60,79,0.02,Monitor
+3,Elevated,Some financial stress signals present,40,59,0.08,Review
+4,High Risk,Multiple risk factors identified,20,39,0.20,Intervention
+5,Critical,Severe financial distress,0,19,0.45,Immediate Action

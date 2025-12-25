@@ -1,0 +1,31 @@
+﻿# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+package-lock.yml
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large generated seed files (run generate_sample_data.py to create)
+seeds/raw_transactions.csv
+seeds/raw_account_balances.csv
+seeds/raw_payment_history.csv
+seeds/raw_customers.csv
+seeds/raw_financial_surveys.csv

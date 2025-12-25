@@ -1,0 +1,116 @@
+# dbt_project.yml
+# ================================================================================
+# Consumer Financial Health Data Warehouse
+# A production-grade dimensional model for financial services analytics
+# ================================================================================
+
+name: 'finhealth_warehouse'
+version: '1.0.0'
+config-version: 2
+
+# Project metadata
+profile: 'finhealth_warehouse'
+
+# Directory configurations
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["docs"]
+
+# Target directory (where compiled SQL goes)
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Seed configurations
+seeds:
+  finhealth_warehouse:
+    +schema: seeds
+    risk_tier_definitions:
+      +column_types:
+        tier_id: integer
+        min_score: integer
+        max_score: integer
+    segment_rules:
+      +column_types:
+        segment_id: integer
+        priority: integer
+
+# Model configurations
+models:
+  finhealth_warehouse:
+    # Staging models: views, ephemeral where possible
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ['staging', 'daily']
+    
+    # Intermediate models: ephemeral by default (no table created)
+    intermediate:
+      +materialized: ephemeral
+      +tags: ['intermediate']
+    
+    # Mart models: tables for performance
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ['marts', 'business_critical']
+      
+      core:
+        +tags: ['core', 'dimensional']
+        # Fact table is incremental
+        fct_financial_health:
+          +materialized: incremental
+          +incremental_strategy: merge
+          +unique_key: ['customer_id', 'month_start_date']
+      
+      analytics:
+        +tags: ['analytics', 'reporting']
+
+# Snapshot configurations
+snapshots:
+  finhealth_warehouse:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +updated_at: updated_at
+    +invalidate_hard_deletes: true
+
+# Variable definitions (can be overridden at runtime)
+vars:
+  # Date range for processing
+  start_date: '2022-01-01'
+  end_date: '{{ run_started_at.strftime("%Y-%m-%d") }}'
+  
+  # Financial health score weights
+  payment_velocity_weight: 0.30
+  credit_utilization_weight: 0.25
+  savings_rate_weight: 0.20
+  debt_to_income_weight: 0.15
+  literacy_score_weight: 0.10
+  
+  # Risk tier thresholds
+  tier_1_min: 80
+  tier_2_min: 60
+  tier_3_min: 40
+  tier_4_min: 20
+
+# On-run hooks
+on-run-start:
+  - "{{ log('Starting FinHealth Warehouse build at ' ~ run_started_at, info=true) }}"
+
+on-run-end:
+  - "{{ log('Completed FinHealth Warehouse build', info=true) }}"
+
+# Query configuration
+query-comment:
+  comment: "dbt run by {{ env_var('USER', 'unknown') }} at {{ run_started_at }}"
+  append: true
+
+# Dispatch configuration for cross-database compatibility
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ['finhealth_warehouse', 'dbt_utils']
