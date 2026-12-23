@@ -1,0 +1,165 @@
+19:20:04  Running with dbt=1.11.2
+19:20:22  Registered adapter: bigquery=1.11.0
+19:20:23  Unable to do partial parsing because config vars, config profile, or config target have changed
+19:20:23  Unable to do partial parsing because profile has changed
+19:20:23  Unable to do partial parsing because a project dependency has been added
+19:20:26  Starting FinHealth Warehouse build at 2026-12-23 19:20:04.462178+00:00
+19:20:26  Completed FinHealth Warehouse build
+19:20:27  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.finhealth_warehouse.marts.core.fct_financial_health
+19:20:27  Found 10 models, 1 snapshot, 9 seeds, 2 operations, 6 data tests, 6 sources, 963 macros
+19:20:27  
+19:20:27  Concurrency: 4 threads (target='bigquery')
+19:20:27  
+19:20:31  Starting FinHealth Warehouse build at 2026-12-23 19:20:04.462178+00:00
+19:20:31  1 of 1 START hook: finhealth_warehouse.on-run-start.0 .......................... [RUN]
+19:20:31  1 of 1 OK hook: finhealth_warehouse.on-run-start.0 ............................. [OK in 0.02s]
+19:20:31  
+19:20:31  4 of 9 START seed file finhealth_seeds.raw_financial_surveys ................... [RUN]
+19:20:31  3 of 9 START seed file finhealth_seeds.raw_customers ........................... [RUN]
+19:20:31  1 of 9 START seed file finhealth_seeds.financial_literacy_questions ............ [RUN]
+19:20:31  2 of 9 START seed file finhealth_seeds.raw_account_balances .................... [RUN]
+19:20:38  1 of 9 OK loaded seed file finhealth_seeds.financial_literacy_questions ........ [INSERT 7 in 6.69s]
+19:20:38  5 of 9 START seed file finhealth_seeds.raw_payment_history ..................... [RUN]
+19:20:41  4 of 9 OK loaded seed file finhealth_seeds.raw_financial_surveys ............... [INSERT 10000 in 9.07s]
+19:20:41  6 of 9 START seed file finhealth_seeds.raw_products ............................ [RUN]
+19:20:42  3 of 9 OK loaded seed file finhealth_seeds.raw_customers ....................... [INSERT 10000 in 10.61s]
+19:20:42  7 of 9 START seed file finhealth_seeds.raw_transactions ........................ [RUN]
+19:20:50  6 of 9 OK loaded seed file finhealth_seeds.raw_products ........................ [INSERT 7 in 9.50s]
+19:20:52  8 of 9 START seed file finhealth_seeds.risk_tier_definitions ................... [RUN]
+19:21:06  8 of 9 OK loaded seed file finhealth_seeds.risk_tier_definitions ............... [INSERT 5 in 13.79s]
+19:21:07  9 of 9 START seed file finhealth_seeds.segment_rules ........................... [RUN]
+19:21:35  2 of 9 OK loaded seed file finhealth_seeds.raw_account_balances ................ [INSERT 240000 in 63.73s]
+19:21:38  9 of 9 OK loaded seed file finhealth_seeds.segment_rules ....................... [INSERT 7 in 31.57s]
+19:21:45  5 of 9 OK loaded seed file finhealth_seeds.raw_payment_history ................. [INSERT 204100 in 66.35s]
+19:25:13  7 of 9 OK loaded seed file finhealth_seeds.raw_transactions .................... [INSERT 3595147 in 270.87s]
+19:25:13  
+19:25:13  Completed FinHealth Warehouse build
+19:25:13  1 of 1 START hook: finhealth_warehouse.on-run-end.0 ............................ [RUN]
+19:25:13  1 of 1 OK hook: finhealth_warehouse.on-run-end.0 ............................... [OK in 0.01s]
+19:25:13  
+19:25:13  Finished running 2 project hooks, 9 seeds in 0 hours 4 minutes and 46.33 seconds (286.33s).
+19:25:14  
+19:25:14  Completed successfully
+19:25:14  
+19:25:14  Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=11
+19:25:29  Running with dbt=1.11.2
+19:25:41  Registered adapter: bigquery=1.11.0
+19:25:42  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.finhealth_warehouse.marts.core.fct_financial_health
+19:25:42  Found 10 models, 1 snapshot, 9 seeds, 2 operations, 6 data tests, 6 sources, 963 macros
+19:25:42  
+19:25:42  Concurrency: 4 threads (target='bigquery')
+19:25:42  
+19:25:48  Starting FinHealth Warehouse build at 2026-12-23 19:25:29.211526+00:00
+19:25:48  1 of 1 START hook: finhealth_warehouse.on-run-start.0 .......................... [RUN]
+19:25:48  1 of 1 OK hook: finhealth_warehouse.on-run-start.0 ............................. [OK in 0.05s]
+19:25:48  
+19:25:48  4 of 9 START sql view model finhealth_staging.stg_payment_history .............. [RUN]
+19:25:48  3 of 9 START sql view model finhealth_staging.stg_financial_surveys ............ [RUN]
+19:25:48  1 of 9 START sql view model finhealth_staging.stg_account_balances ............. [RUN]
+19:25:48  2 of 9 START sql view model finhealth_staging.stg_customers .................... [RUN]
+19:25:50  1 of 9 OK created sql view model finhealth_staging.stg_account_balances ........ [CREATE VIEW (0 processed) in 1.66s]
+19:25:50  4 of 9 OK created sql view model finhealth_staging.stg_payment_history ......... [CREATE VIEW (0 processed) in 1.66s]
+19:25:50  3 of 9 OK created sql view model finhealth_staging.stg_financial_surveys ....... [CREATE VIEW (0 processed) in 1.66s]
+19:25:50  5 of 9 START sql view model finhealth_staging.stg_products ..................... [RUN]
+19:25:50  6 of 9 START sql view model finhealth_staging.stg_transactions ................. [RUN]
+19:25:50  2 of 9 OK created sql view model finhealth_staging.stg_customers ............... [CREATE VIEW (0 processed) in 1.83s]
+19:25:50  7 of 9 START sql table model finhealth_marts.dim_customer ...................... [RUN]
+19:25:51  6 of 9 OK created sql view model finhealth_staging.stg_transactions ............ [CREATE VIEW (0 processed) in 1.23s]
+19:25:51  5 of 9 OK created sql view model finhealth_staging.stg_products ................ [CREATE VIEW (0 processed) in 1.40s]
+19:25:53  7 of 9 OK created sql table model finhealth_marts.dim_customer ................. [CREATE TABLE (10.0k rows, 14.1 MiB processed) in 3.15s]
+19:25:53  8 of 9 START sql table model finhealth_marts.mart_customer_segments ............ [RUN]
+19:25:53  9 of 9 START sql table model finhealth_marts.mart_risk_analysis ................ [RUN]
+19:25:56  8 of 9 OK created sql table model finhealth_marts.mart_customer_segments ....... [CREATE TABLE (10.0k rows, 796.0 KiB processed) in 2.29s]
+19:25:56  9 of 9 OK created sql table model finhealth_marts.mart_risk_analysis ........... [CREATE TABLE (10.0k rows, 717.9 KiB processed) in 2.99s]
+19:25:56  
+19:25:56  Completed FinHealth Warehouse build
+19:25:56  1 of 1 START hook: finhealth_warehouse.on-run-end.0 ............................ [RUN]
+19:25:56  1 of 1 OK hook: finhealth_warehouse.on-run-end.0 ............................... [OK in 0.01s]
+19:25:56  
+19:25:56  Finished running 2 project hooks, 3 table models, 6 view models in 0 hours 0 minutes and 13.81 seconds (13.81s).
+19:25:56  
+19:25:56  Completed successfully
+19:25:56  
+19:25:56  Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=11
+19:26:01  Running with dbt=1.11.2
+19:26:11  Registered adapter: bigquery=1.11.0
+19:26:12  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.finhealth_warehouse.marts.core.fct_financial_health
+19:26:12  Found 10 models, 1 snapshot, 9 seeds, 2 operations, 6 data tests, 6 sources, 963 macros
+19:26:12  
+19:26:12  Concurrency: 4 threads (target='bigquery')
+19:26:12  
+19:26:16  Starting FinHealth Warehouse build at 2026-12-23 19:26:01.410941+00:00
+19:26:16  1 of 1 START hook: finhealth_warehouse.on-run-start.0 .......................... [RUN]
+19:26:16  1 of 1 OK hook: finhealth_warehouse.on-run-start.0 ............................. [OK in 0.04s]
+19:26:16  
+19:26:16  1 of 6 START test not_null_dim_customer_customer_id ............................ [RUN]
+19:26:16  2 of 6 START test not_null_mart_customer_segments_customer_id .................. [RUN]
+19:26:16  3 of 6 START test not_null_mart_risk_analysis_customer_id ...................... [RUN]
+19:26:16  4 of 6 START test unique_dim_customer_customer_id .............................. [RUN]
+19:26:18  2 of 6 PASS not_null_mart_customer_segments_customer_id ........................ [PASS in 1.88s]
+19:26:18  5 of 6 START test unique_mart_customer_segments_customer_id .................... [RUN]
+19:26:18  3 of 6 PASS not_null_mart_risk_analysis_customer_id ............................ [PASS in 1.90s]
+19:26:18  6 of 6 START test unique_mart_risk_analysis_customer_id ........................ [RUN]
+19:26:18  1 of 6 PASS not_null_dim_customer_customer_id .................................. [PASS in 1.94s]
+19:26:18  4 of 6 PASS unique_dim_customer_customer_id .................................... [PASS in 1.94s]
+19:26:20  6 of 6 PASS unique_mart_risk_analysis_customer_id .............................. [PASS in 1.65s]
+19:26:20  5 of 6 PASS unique_mart_customer_segments_customer_id .......................... [PASS in 1.74s]
+19:26:20  
+19:26:20  Completed FinHealth Warehouse build
+19:26:20  1 of 1 START hook: finhealth_warehouse.on-run-end.0 ............................ [RUN]
+19:26:20  1 of 1 OK hook: finhealth_warehouse.on-run-end.0 ............................... [OK in 0.01s]
+19:26:20  
+19:26:20  Finished running 2 project hooks, 6 data tests in 0 hours 0 minutes and 8.06 seconds (8.06s).
+19:26:20  
+19:26:20  Completed successfully
+19:26:20  
+19:26:20  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=8
+19:26:25  Running with dbt=1.11.2
+19:26:35  Registered adapter: bigquery=1.11.0
+19:26:36  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.finhealth_warehouse.marts.core.fct_financial_health
+19:26:36  Found 10 models, 1 snapshot, 9 seeds, 2 operations, 6 data tests, 1 sql operation, 6 sources, 963 macros
+19:26:36  
+19:26:36  Concurrency: 4 threads (target='bigquery')
+19:26:36  
+Previewing inline node:
+| customer_segment    | customers | avg_score |
+| ------------------- | --------- | --------- |
+| Financially Healthy |      5493 |      79.2 |
+| Building Credit     |      2403 |      62.8 |
+| Affluent Secure     |      1329 |      85.4 |
+| Stable Payers       |       561 |      64.2 |
+| Debt Stressed       |       160 |      45.7 |
+| At Risk             |        54 |      45.9 |
+
+19:26:47  Running with dbt=1.11.2
+19:26:48  Registered adapter: duckdb=1.10.0
+19:26:48  Unable to do partial parsing because config vars, config profile, or config target have changed
+19:26:48  Unable to do partial parsing because profile has changed
+19:26:48  Unable to do partial parsing because a project dependency has been added
+19:26:51  Starting FinHealth Warehouse build at 2026-12-23 19:26:47.768058+00:00
+19:26:51  Completed FinHealth Warehouse build
+19:26:51  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.finhealth_warehouse.marts.core.fct_financial_health
+19:26:51  Found 10 models, 1 snapshot, 9 seeds, 2 operations, 6 data tests, 1 sql operation, 6 sources, 897 macros
+19:26:51  
+19:26:51  Concurrency: 4 threads (target='dev')
+19:26:51  
+Previewing inline node:
+| customer_segment    | customers | avg_score |
+| ------------------- | --------- | --------- |
+| Financially Healthy |      5493 |      79.2 |
+| Building Credit     |      2403 |      62.8 |
+| Affluent Secure     |      1329 |      85.4 |
+| Stable Payers       |       561 |      64.2 |
+| Debt Stressed       |       160 |      45.7 |
+| At Risk             |        54 |      45.9 |
+
