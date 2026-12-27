@@ -1,7 +1,7 @@
 # dbt_project.yml
 # ================================================================================
 # Consumer Financial Health Data Warehouse
-# A production-grade dimensional model for financial services analytics
+# dbt warehouse project validated on DuckDB and BigQuery
 # ================================================================================
 
 name: 'finhealth_warehouse'

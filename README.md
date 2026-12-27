@@ -1,13 +1,12 @@
-# 💎 FinHealth Warehouse
+# 💎 FinHealth Data Warehouse
 
-> A production-grade dbt project demonstrating dimensional modeling, data quality testing, and financial health analytics for consumer banking.
+> Built and validated a three-layer dbt warehouse on DuckDB and BigQuery over 4M+ synthetic financial records, with 9 materialized models and 6/6 data tests passing on both targets.
 
 [![dbt](https://img.shields.io/badge/dbt-1.11.2-FF694B?logo=dbt)](https://www.getdbt.com/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-1.10.0-FEF000)](https://duckdb.org/)
+[![BigQuery](https://img.shields.io/badge/BigQuery-validated%202026--12--23-4285F4?logo=googlebigquery&logoColor=white)](docs/bigquery-validation-2026-12-23.log)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-6%20passed-brightgreen)]()
-
-![Lineage Graph](docs/images/lineage_graph.png)
 
 ---
 
@@ -22,15 +21,17 @@ Financial institutions need to understand customer financial health to:
 
 ### Objective
 
-Build a **dimensional data warehouse** that transforms raw transactional data into actionable customer insights, enabling:
+Build a **dimensional data warehouse** that transforms synthetic account, payment and survey data into customer-level metrics, demonstrating:
 
-1. **Risk Assessment** — Score customers by financial health and predict default probability
+1. **Risk Assessment** — Score customers by financial health and assign rule-based risk tiers
 2. **Customer Segmentation** — Group customers by financial behavior for targeted marketing
-3. **Generational Analysis** — Understand financial patterns across age cohorts
+3. **Generation Grouping** — Assign customers to age cohorts for comparison
 
 ---
 
-## 📊 Key Findings
+## 📊 Model Output
+
+The customer counts below come from synthetic data, so they show what the models produce. They are not evidence about real customers. They match the segment query for both warehouses in the [BigQuery validation log](docs/bigquery-validation-2026-12-23.log).
 
 ### Customer Segmentation Analysis
 
@@ -43,30 +44,35 @@ Build a **dimensional data warehouse** that transforms raw transactional data in
 | **Debt Stressed** | 160 | 1.6% | High utilization, struggling |
 | **At Risk** | 54 | 0.5% | Multiple risk flags, intervention needed |
 
-**Insight:** Nearly 80% of customers are financially healthy or building credit — a strong portfolio. The 214 customers (2.1%) in "Debt Stressed" or "At Risk" segments represent the highest intervention priority.
+**Reading it:** 214 customers (2.1%) land in "Debt Stressed" or "At Risk", the two lowest-scoring segments.
 
-### Risk Tier Distribution
+### Risk Tier Rules
 
-| Risk Category | Customers | % of Total | Action Required |
-|---------------|-----------|------------|-----------------|
-| **Low Risk** | 3,471 | 34.7% | Standard monitoring |
-| **Moderate Risk** | 5,547 | 55.5% | Regular review |
-| **Elevated Risk** | 959 | 9.6% | Enhanced monitoring |
-| **High Risk** | 23 | 0.2% | Immediate intervention |
+`mart_risk_analysis` assigns each customer a tier from the financial health score:
 
-**Insight:** Only 0.2% of customers fall into the High Risk category, indicating effective underwriting. However, the 9.6% in Elevated Risk should be monitored for migration to higher risk tiers.
+| Tier | Risk Category | Health Score |
+|------|---------------|--------------|
+| 1 | **Low Risk** | 80 and above |
+| 2 | **Moderate Risk** | 60 to below 80 |
+| 3 | **Elevated Risk** | 40 to below 60 |
+| 4 | **High Risk** | 20 to below 40 |
+| 5 | **Critical Risk** | Below 20 |
 
-### Financial Health by Generation
+These thresholds come from the model SQL. Customer counts per tier are not reported here because the committed validation logs do not include them.
 
-| Generation | Avg Health Score | Observation |
-|------------|------------------|-------------|
-| **Silent** (79+) | 75.4 | Highest scores — established wealth |
-| **Gen Z** (18-24) | 75.1 | Surprisingly strong — digital-native financial habits |
-| **Millennial** (25-39) | 74.6 | Stable despite economic headwinds |
-| **Gen X** (40-54) | 74.4 | Balanced portfolio management |
-| **Boomer** (55-78) | 74.3 | Consistent but lowest growth |
+### Generation Groups
 
-**Insight:** Gen Z outperforms Millennials and Gen X, potentially due to better access to financial education apps and risk-averse post-2008 attitudes. All generations cluster within 1.1 points, suggesting the Financial Health Score normalizes well across demographics.
+`dim_customer` groups customers by age:
+
+| Generation | Ages in model |
+|------------|---------------|
+| **Gen Z** | under 25 |
+| **Millennial** | 25-39 |
+| **Gen X** | 40-54 |
+| **Boomer** | 55-69 |
+| **Silent** | 70+ |
+
+Average scores by generation are not reported here because the committed validation logs do not include them.
 
 ---
 
@@ -89,7 +95,7 @@ Build a **dimensional data warehouse** that transforms raw transactional data in
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                   INTERMEDIATE LAYER                            │
+│                 INTERMEDIATE LAYER (Ephemeral)                  │
 │  • Business logic          • Metric calculations                │
 │  • Cross-entity joins      • Aggregations                       │
 │                                                                 │
@@ -109,6 +115,10 @@ Build a **dimensional data warehouse** that transforms raw transactional data in
 │  └─────────────────┘  └──────────────────┘  └────────────────┘ │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+**Model count:** dbt finds 10 models and materializes 9: 6 staging views and 3 mart tables. The tenth, `int_customer_metrics`, is ephemeral, so dbt compiles it into the models that use it.
 
 ---
 
@@ -161,15 +171,53 @@ ROUND(
 | **Uniqueness** | 3 | Primary key validation |
 | **Not Null** | 3 | Required field validation |
 
-All tests passing ✅
+All 6 pass on both DuckDB and BigQuery. They check keys only; there are no range, relationship or business-rule tests yet.
+
+| Target | Test run (UTC) | Result | Evidence |
+|--------|----------------|--------|----------|
+| DuckDB (`dev`) | 2026-12-27 | 6 of 6 passed | [DuckDB validation log](docs/duckdb-validation-2026-12-27.log) |
+| BigQuery (`bigquery`) | 2026-12-23 | 6 of 6 passed | [BigQuery validation log](docs/bigquery-validation-2026-12-23.log) |
+
+The DuckDB log covers `dbt test` only. It tested the existing December 23, 2026 build and did not rebuild it. The BigQuery log covers the full sequence of seed, run and test, plus the segment query on both warehouses.
 
 ### Sample Test Results
 
+Excerpt from the [BigQuery validation log](docs/bigquery-validation-2026-12-23.log). The 8 passes are 6 data tests and 2 project hooks. The DuckDB log ends with the same totals.
+
 ```
-18:09:40  6 of 6 PASS unique_mart_risk_analysis_customer_id
-18:09:40  Completed successfully
-18:09:40  Done. PASS=6 WARN=0 ERROR=0 SKIP=0
+19:26:20  6 of 6 PASS unique_mart_risk_analysis_customer_id
+19:26:20  5 of 6 PASS unique_mart_customer_segments_customer_id
+19:26:20  Completed successfully
+19:26:20  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=8
 ```
+
+---
+
+## ☁️ BigQuery Validation
+
+DuckDB is the main warehouse. BigQuery is an optional second target, last validated on 2026-12-23:
+
+| Step | Result on BigQuery |
+|------|--------------------|
+| `dbt seed` | 9 of 9 seeds, including 3,595,147 transactions |
+| `dbt run` | 9 of 9 models |
+| `dbt test` | 6 of 6 tests |
+| Segment query | Same counts and average scores as DuckDB |
+
+| Segment | Customers | Avg score (both warehouses) |
+|---------|-----------|-----------------------------|
+| Financially Healthy | 5,493 | 79.2 |
+| Building Credit | 2,403 | 62.8 |
+| Affluent Secure | 1,329 | 85.4 |
+| Stable Payers | 561 | 64.2 |
+| Debt Stressed | 160 | 45.7 |
+| At Risk | 54 | 45.9 |
+
+Full output: [BigQuery validation log](docs/bigquery-validation-2026-12-23.log). It ran in the free BigQuery Sandbox, where tables expire after 60 days, so this was a validation run, not a deployment.
+
+**Known warning:** dbt reports one unused configuration path, `models.finhealth_warehouse.marts.core.fct_financial_health`, on both warehouses. `dbt_project.yml` configures a fact table that has not been built. The warning does not stop the build or tests, and it remains open technical debt.
+
+To run it yourself, install `dbt-bigquery`, add a `bigquery` target to your profile (see `profiles.yml.example`), then add `--target bigquery` to each dbt command.
 
 ---
 
@@ -179,11 +227,11 @@ All tests passing ✅
 
 | Skill | Implementation |
 |-------|----------------|
-| **Dimensional Modeling** | Star schema with dim_customer as central dimension |
+| **Dimensional Modeling** | One customer dimension feeding two analytics marts (no fact table yet) |
 | **dbt Best Practices** | 3-layer architecture (staging → intermediate → marts) |
 | **SQL Transformations** | CTEs, window functions, CASE statements |
 | **Data Quality** | Schema tests for uniqueness and not-null constraints |
-| **Documentation** | Full model and column descriptions |
+| **Documentation** | Model descriptions and key column descriptions |
 | **Version Control** | Git-based workflow |
 
 ### Project Structure
@@ -216,7 +264,7 @@ finhealth_warehouse/
 │
 ├── macros/                   # Reusable SQL functions
 ├── seeds/                    # Reference data (CSV)
-└── snapshots/               # SCD Type 2 tracking
+└── snapshots/                # SCD Type 2 draft, not yet runnable
 ```
 
 ---
@@ -304,6 +352,24 @@ ORDER BY avg_score DESC;
 
 ## 📁 Dataset
 
+### How the data was obtained
+
+`generate_sample_data.py` creates every record with NumPy and pandas using a fixed random seed (42). It simulates 10,000 customers over 24 months. No real customer data is used.
+
+### Before and after transformation
+
+| Raw input | After staging and modeling |
+|-----------|----------------------------|
+| Annual income | Monthly income and income tier |
+| Separate checking and savings balances | Total liquid balance; latest snapshot kept per customer |
+| Credit utilization ratio | Utilization rating, Excellent to Critical |
+| One row per payment | On-time rate and average days late per customer |
+| Seven correct/incorrect survey answers | Literacy score, 0-100 |
+
+Transactions are loaded and staged, but no mart uses them yet.
+
+### Raw tables
+
 | Table | Records | Description |
 |-------|---------|-------------|
 | raw_customers | 10,000 | Customer demographics |
@@ -315,38 +381,23 @@ ORDER BY avg_score DESC;
 
 ---
 
-## 🎯 Business Recommendations
+## 📝 Limitations and Next Steps
 
-Based on the analysis:
-
-1. **For the 54 At-Risk customers**: Implement proactive outreach program with financial counseling resources
-
-2. **For Gen Z segment**: Develop mobile-first financial education content to maintain their strong performance
-
-3. **For Debt Stressed segment**: Create balance transfer or debt consolidation product offerings
-
-4. **For Building Credit segment**: Design credit-builder products to graduate them to Financially Healthy
-
----
-
-## 📝 Conclusions
-
-This project demonstrates how a well-designed dimensional data warehouse can transform raw transactional data into actionable business intelligence. Key takeaways:
-
-- **Layered architecture** enables maintainable, testable transformations
-- **Composite scoring** provides nuanced customer understanding vs. binary classifications
-- **Generational insights** reveal surprising patterns (Gen Z financial strength)
-- **Risk stratification** enables targeted intervention strategies
+- The data is synthetic, so the output demonstrates the method and not customer insight.
+- Resolve the unused `fct_financial_health` configuration by building the fact table or removing the setting.
+- Add a transaction fact table so the 3.6M transactions feed the marts.
+- Repair the customer snapshot, which selects columns `dim_customer` does not have.
+- Add range tests, relationship tests and CI.
 
 ---
 
 ## 👤 Author
 
 **Eddy Mkwambe**  
-Data Analyst | Analytics Engineer
+Credit Risk & Model Validation Analyst
 
 - GitHub: [@emkwambe](https://github.com/emkwambe)
-- LinkedIn: [Connect with me](https://linkedin.com/in/your-profile)
+- LinkedIn: [Connect with me](https://linkedin.com/in/eddymkwambe)
 
 ---
 
